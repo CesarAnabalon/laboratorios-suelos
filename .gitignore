@@ -1,0 +1,21 @@
+# Solo se sube lo que está en esta lista. Lo demás (notas internas, pruebas anteriores) queda en el equipo.
+/*
+!/.gitignore
+!/.gitattributes
+!/README.md
+!/demo-ventas/
+!/design/
+/design/*
+!/design/storyboard/
+/design/storyboard/*
+!/design/storyboard/storyboard_2/
+
+# Sistema y herramientas
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+__pycache__/
+*.log
+.env*

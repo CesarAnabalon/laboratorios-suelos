@@ -1,0 +1,5 @@
+* text=auto eol=lf
+*.jpeg binary
+*.webp binary
+# media.js es generado: no se muestra en las comparaciones
+demo-ventas/media.js -diff linguist-generated

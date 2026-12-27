@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demo laboratorio de suelos</title>
+<meta name="claude:search" content="Sitio demo inmersivo para laboratorios de ensayos de suelos y materiales. Al desplazarse, una cámara continua recorre una roca que se abre, cinco muestras y una fundación que se llena de hormigón; al final, un cotizador permite elegir ensayos y arma el mensaje. Fondo grafito y celeste, marca ficticia. Landing 3D con scroll.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&family=Instrument+Serif:ital@1&display=swap">
+<link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+<div id="demo" hidden></div>
+<header>
+  <a class="logo" href="#inicio" data-ir="0" data-t="nombre"></a>
+  <nav aria-label="Principal">
+    <a href="#muestras" data-ir=".385">Áreas</a>
+    <a href="#respaldo">Acreditación</a>
+    <a href="#ubicacion">Contacto</a>
+    <a class="cta" href="#frase">Cotizar ensayos</a>
+  </nav>
+</header>
+<canvas id="escena" aria-hidden="true"></canvas>
+<div class="velo" aria-hidden="true"></div>
+
+<main id="recorrido">
+  <section id="inicio" data-de="-1" data-a=".075">
+    <h1><span data-t="titulo.0"></span> <em data-t="titulo.1"></em></h1>
+    <p data-t="intro"></p>
+    <div class="fila"><a class="boton" href="#frase">Cotizar ensayos</a><a class="boton claro" data-wa="Hola, necesito orientación para ensayar un material.">Hablar por WhatsApp</a></div>
+  </section>
+  <section id="apertura" data-de=".125" data-a=".25">
+    <h2><span data-t="apertura.titulo"></span> <em data-t="apertura.cursiva"></em></h2>
+    <p data-t="apertura.texto"></p>
+  </section>
+  <section id="muestras" data-de=".31" data-a=".385">
+    <h2><span data-t="areasTitulo.titulo"></span> <em data-t="areasTitulo.cursiva"></em></h2>
+  </section>
+  <div id="areas"></div>
+  <section id="analisis" data-de=".745" data-a=".835">
+    <h2><span data-t="analisis.titulo"></span> <em data-t="analisis.cursiva"></em></h2>
+    <p data-t="analisis.texto"></p>
+  </section>
+  <section id="obra" data-de=".88" data-a=".95">
+    <h2><span data-t="obra.titulo"></span> <em data-t="obra.cursiva"></em></h2>
+    <p data-t="obra.texto"></p>
+  </section>
+  <section id="contacto" data-de=".975" data-a="2">
+    <h2><span data-t="cierre.titulo"></span> <em data-t="cierre.cursiva"></em></h2>
+    <p data-t="cierre.texto"></p>
+    <div class="fila"><a class="boton" href="#frase">Armar mi cotización</a></div>
+  </section>
+</main>
+
+<div id="ventas">
+  <section id="cotizar">
+    <div class="ancho">
+      <h2 id="frase">Voy a construir <span id="obras" role="group" aria-label="Tipo de obra"></span></h2>
+      <p class="guia">Elige tu obra y te sugerimos los ensayos, o toca un material y márcalos tú.</p>
+      <div id="tabs" role="group" aria-label="Material"></div>
+      <div class="cot">
+        <div>
+          <div class="ctrl"><h3 id="cual"></h3><input id="busca" type="search" placeholder="Buscar ensayo o norma" aria-label="Buscar ensayo o norma"></div>
+          <div id="lista"></div>
+        </div>
+        <form id="pedido">
+          <h3>Ficha de solicitud</h3>
+          <ul id="elegidos" aria-live="polite"></ul>
+          <label for="fnombre">Nombre o empresa</label><input id="fnombre" autocomplete="organization">
+          <label for="fobra">Obra y comuna</label><input id="fobra" placeholder="Bodega de 400 m²">
+          <button class="boton" type="submit" value="wa">Pedir por WhatsApp</button>
+          <button class="simple" type="submit" value="mail">Prefiero por correo</button>
+          <div id="previa" hidden><strong>Así llegaría tu mensaje</strong><pre></pre><span>En esta demo no se envía nada.</span></div>
+        </form>
+      </div>
+    </div>
+  </section>
+  <section id="respaldo">
+    <div class="ancho">
+      <h2>Una acreditación que se puede comprobar</h2>
+      <p class="guia" id="nota"></p>
+      <div id="les"></div>
+      <p><a class="enlace" id="inn" rel="noopener" target="_blank">Comprobar en el registro oficial</a></p>
+    </div>
+  </section>
+  <section id="ubicacion">
+    <div class="ancho">
+      <h2>Conversemos de tu obra</h2>
+      <dl id="datos"></dl>
+      <div class="fila"><a class="boton" data-wa="Hola, quiero cotizar ensayos para mi obra.">Hablar por WhatsApp</a><a class="boton claro" href="#frase">Armar mi cotización</a></div>
+      <footer><span id="pie"></span><a href="#inicio" data-ir="0">Volver al inicio</a></footer>
+    </div>
+  </section>
+</div>
+
+<svg id="mira" viewBox="0 0 400 400" aria-hidden="true"></svg>
+<svg id="dial" viewBox="-110 -110 220 220" aria-hidden="true"></svg>
+<div id="barra" aria-hidden="true"><i></i></div>
+<div id="pista" aria-hidden="true">Desplázate para entrar</div>
+<button id="verSb" type="button" aria-expanded="false" aria-controls="sb">Storyboard</button>
+<div id="sb" hidden></div>
+<div id="paletas" role="group" aria-label="Paleta de color" hidden></div>
+<a id="resumen" href="#pedido" hidden></a>
+
+<script src="marca.js"></script>
+<script src="media.js"></script>
+<script src="camara.js"></script>
+<script src="ventas.js"></script>
+<script src="escena.js"></script>
+</body>
+</html>
